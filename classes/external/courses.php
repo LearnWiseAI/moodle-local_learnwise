@@ -97,7 +97,8 @@ class courses extends baseapi {
             $coursecontext = context_course::instance($course->id);
             $isenrolled = is_enrolled($coursecontext);
             if (empty(baseapi::$my) && $isenrolled) {
-                $completionifo = new completion_info($course);
+                // The course is a core_course_list_element; get_num_tracked_users() reads only the id.
+                $completionifo = new completion_info((object) ['id' => $course->id]);
                 $courseitem['participants'] = $completionifo->get_num_tracked_users();
             } else {
                 $completion = new completion_completion([
