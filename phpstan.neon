@@ -14,5 +14,32 @@ parameters:
         - message: '#Call to function is_callable\(\)#'
           path: classes/compatibility.php
           reportUnmatched: false
+        # Core APIs that differ between the Moodle versions the workflow analyses. Each error is
+        # reported on some versions only, so none of them may be reported as unmatched.
+        # Course format actions set_groupmode() and move_before(): Moodle 5.2 and later.
+        - message: '#^Call to an undefined method core_courseformat\\local\\cmactions::(set_groupmode|move_before)\(\)\.$#'
+          identifier: method.notFound
+          paths:
+              - classes/external/course_module/update_settings.php
+              - classes/local/module_writer.php
+          reportUnmatched: false
+        - message: '#^Call to function method_exists\(\) with ''\\\\core_courseformat.*'' and ''(set_groupmode|move_before)'' will always evaluate to true\.$#'
+          identifier: function.alreadyNarrowedType
+          paths:
+              - classes/external/course_module/update_settings.php
+              - classes/local/module_writer.php
+          reportUnmatched: false
+        # Quiz functions removed in Moodle 5.2, for older versions.
+        - message: '#^Function (quiz_update_sumgrades|quiz_set_grade) not found\.$#'
+          identifier: function.notFound
+          paths:
+              - classes/external/quiz/add_questions.php
+              - classes/local/activity/quiz.php
+          reportUnmatched: false
+        # The second parameter of question_get_default_category(): Moodle 5.0 and later.
+        - message: '#^Function question_get_default_category invoked with 2 parameters, 1 required\.$#'
+          identifier: arguments.count
+          path: classes/external/quiz/add_questions.php
+          reportUnmatched: false
     moodle:
         rootDirectory: %currentWorkingDirectory%

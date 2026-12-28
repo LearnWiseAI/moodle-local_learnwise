@@ -43,4 +43,15 @@ class api_exception extends moodle_exception {
     ) {
         parent::__construct($errorcode, $module, $link, $a, $debuginfo);
     }
+
+    /**
+     * An error the caller can fix, naming the field: "field: message".
+     *
+     * @param string $field The parameter, such as duedate or completion.tracking.
+     * @param string $message What is wrong with it.
+     * @return api_exception
+     */
+    public static function field($field, $message) {
+        return new self('invalidfields', constants::COMPONENT, '', "{$field}: {$message}");
+    }
 }

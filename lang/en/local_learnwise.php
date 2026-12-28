@@ -68,6 +68,7 @@ $string['floatingbuttonconfigdesc'] = 'This allows showing the Learnwise assista
 $string['gradingdisabled'] = 'Grading disabled';
 $string['gradingfailed'] = 'The grade could not be saved. Check the grade value and assignment grading settings.';
 $string['integration_listpage'] = 'Learnwise Integration';
+$string['invalidfields'] = '{$a}';
 $string['learnwise:plugininfo'] = 'Read plugin configuration';
 $string['learnwise:roledescription'] = 'Role for Learnwise AI Assistant integration';
 $string['learnwise:rolename'] = 'Learnwise Assistant';
